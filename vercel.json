@@ -2,17 +2,22 @@
   "version": 2,
   "framework": null,
   "functions": {
-    "api/index.php": { "runtime": "vercel-php@0.7.0" }
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.0"
+    }
   },
   "routes": [
     {
+      "src": "/(css|js|images|build|favicon.ico|robots.txt)/(.*)",
+      "dest": "/$1/$2"
+    },
+    {
       "src": "/(.*)",
-      "dest": "/api/index.php",
-      "methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+      "dest": "/api/index.php"
     }
   ],
   "outputDirectory": "public",
   "buildCommand": "npm run build",
-  "devCommand": "npm run dev"
+  "installCommand": "npm install --legacy-peer-deps",
+  "regions": ["iad1"]
 }
-
