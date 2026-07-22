@@ -18,9 +18,7 @@ class UserController extends Controller
         }
 
         $users = $query->withCount('bookings')
-            ->with(['bookings' => function ($q) {
-                $q->latest()->limit(1);
-            }])
+            ->with('latestBooking')
             ->orderByDesc('created_at')
             ->paginate(12);
 

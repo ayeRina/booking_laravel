@@ -41,7 +41,7 @@
               <td class="align-middle">{{ $user->phone ?? '—' }}</td>
               <td class="align-middle">{{ $user->created_at?->format('M d, Y') }}</td>
               <td class="align-middle">{{ $user->bookings_count ?? 0 }}</td>
-              <td class="align-middle text-nowrap">{{ $user->bookings->first()?->status ?? '—' }}</td>
+              <td class="align-middle text-nowrap">{{ $user->latestBooking?->status ?? '—' }}</td>
               <td class="align-middle">
                 <div class="btn-group" role="group">
                   <a href="{{ route('admin.users.show', $user) }}" class="btn btn-outline-secondary btn-sm">View</a>

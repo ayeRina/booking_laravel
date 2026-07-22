@@ -3,19 +3,13 @@
 namespace App\Notifications;
 
 use App\Models\Booking;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class BookingStatusUpdatedNotification extends Notification implements ShouldQueue
+class BookingStatusUpdatedNotification extends Notification
 {
-    use Queueable;
-
     public function __construct(protected Booking $booking)
     {
-        // by default, queue on the 'emails' queue (optional)
-        $this->onQueue('emails');
     }
 
     public function via($notifiable)
@@ -66,54 +60,5 @@ class BookingStatusUpdatedNotification extends Notification implements ShouldQue
             'booking_id' => $this->booking->id,
             'status' => $this->booking->status,
         ];
-    }
-}
-<?php
-
-namespace App\Notifications;
-
-use App\Models\Booking;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
-
-class BookingStatusUpdatedNotification extends Notification implements ShouldQueue
-{
-    use Queueable;
-
-    public function __construct(public Booking $booking)
-    {
-    }
-
-    public function via(object $notifiable): array
-    {
-        return ['mail'];
-    }
-
-    public function toMail(object $notifiable): MailMessage
-    {
-        $mail = (new MailMessage)
-            ->subject('Your booking status has been updated')
-            ->greeting('Hello '.$notifiable->name)
-            ->line('Your booking for '.$this->booking->service.' has been updated to '.$this->booking->status.'.')
-            ->line('Check-in: '.$this->booking->booking_date->toDateString())
-            ->line('Check-out: '.($this->booking->check_out?->toDateString() ?? 'N/A'))
-            ->line('Guests: '.($this->booking->guests ?? 'N/A'))
-            ->line('Status: '.$this->booking->status);
-
-        if (!empty($this->booking->admin_note)) {
-            $mail->line('Admin note: '.$this->booking->admin_note);
-        }
-
-        if (strtolower($this->booking->status) === 'approved') {
-            $mail->line('Your reservation is confirmed. We look forward to welcoming you!');
-        } elseif (strtolower($this->booking->status) === 'declined') {
-            $mail->line('Unfortunately, your booking request could not be approved at this time.');
-        }
-
-        $mail->line('Thank you for choosing AzulShore.');
-
-        return $mail;
     }
 }

@@ -36,5 +36,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Booking::class);
     }
+
+    public function latestBooking()
+    {
+        return $this->hasOne(Booking::class)->latestOfMany();
+    }
 }
 
